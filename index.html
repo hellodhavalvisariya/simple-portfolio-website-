@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhaval Visariya | Software Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Blue and White Theme Colors */
+            --bg-color: #f4f9ff;         
+            --card-bg: #ffffff;          
+            --text-main: #1e293b;        
+            --text-secondary: #475569;   
+            --accent: #0284c7;           
+            --accent-light: #bae6fd;     
+            --hover-accent: #e0f2fe;     
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #0369a1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        /* Banner / Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            position: relative;
+            /* REPLACE THE URL BELOW WITH YOUR DEGREE PHOTO LINK */
+            background: linear-gradient(rgba(244, 249, 255, 0.85), rgba(244, 249, 255, 0.95)), 
+                        url('YOUR_DEGREE_PHOTO_LINK_HERE.jpg') center center/cover no-repeat;
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        .hero h4 {
+            font-family: 'Inter', sans-serif;
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .hero h2 {
+            font-size: clamp(25px, 5vw, 40px);
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--accent);
+            color: white !important;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn:hover {
+            background: #0369a1;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+        }
+
+        /* Cards Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid var(--accent-light);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 25px -5px rgba(2, 132, 199, 0.15);
+        }
+
+        .card h3 {
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .card h4 {
+            color: var(--accent);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+        }
+
+        /* Education Card */
+        .education-card {
+            background: linear-gradient(135deg, #ffffff, var(--hover-accent));
+            border-left: 5px solid var(--accent);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .education-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* Scrolling Skills */
+        .skills-wrapper {
+            overflow: hidden;
+            padding: 30px 0;
+            background: var(--card-bg);
+            border-top: 1px solid var(--accent-light);
+            border-bottom: 1px solid var(--accent-light);
+            white-space: nowrap;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .skills-track {
+            display: inline-block;
+            animation: scroll 30s linear infinite;
+        }
+
+        .skill-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 40px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--bg-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--accent-light);
+        }
+
+        .skill-item i {
+            color: var(--accent);
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Project Links */
+        .project-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .project-links a {
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            background: var(--hover-accent);
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .project-links a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Certifications Section */
+        .cert-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .cert-badge {
+            background: var(--card-bg);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--accent-light);
+            color: var(--text-main);
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .cert-badge i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        .cert-badge:hover {
+            border-color: var(--accent);
+            background: var(--hover-accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(2, 132, 199, 0.1);
+        }
+
+        /* Footer Styling */
+        .site-footer {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--accent-light);
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .footer-info p {
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-info i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--bg-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            color: #FFF;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section { padding: 60px 0; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 55px; height: 55px; font-size: 28px; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .footer-info p { justify-content: center; }
+            .footer-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h4>Welcome to my portfolio</h4>
+            <h1>Dhaval Visariya</h1>
+            <h2>Software Engineer</h2>
+            <p>I'm passionate about both tech and finance, with experience in MERN stack development, data analysis, and financial markets. With a published research paper in AI/ML, I'm a fast learner who adapts quickly and believes a good developer should always evolve with technology.</p>
+            
+            <div class="social-links">
+                <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank" title="Medium"><i class="fab fa-medium"></i></a>
+                <a href="#" target="_blank" title="Personal Website"><i class="fas fa-globe"></i></a>
+                <a href="mailto:dhavalvisariya11@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+
+            <a href="mailto:dhavalvisariya11@gmail.com" class="btn">Let's Talk</a>
+        </div>
+    </section>
+
+    <section class="container" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="card education-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Charotar University of Science & Technology (CSPIT)</h3>
+            <h4>B.Tech in Information Technology | 07/2020 - 05/2024</h4>
+            <p><strong>Location:</strong> Nadiad, India</p>
+            <p style="font-size: 1.2rem; color: var(--accent); font-weight: 600;">CGPA: 8.7/10</p>
+        </div>
+    </section>
+
+    <div class="skills-wrapper">
+        <div class="skills-track">
+            <span class="skill-item"><i class="fab fa-react"></i> React.js</span>
+            <span class="skill-item"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="skill-item"><i class="fas fa-database"></i> MongoDB</span>
+            <span class="skill-item"><i class="fas fa-server"></i> Express.js</span>
+            <span class="skill-item"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-item"><i class="fab fa-aws"></i> AWS</span>
+            <span class="skill-item"><i class="fas fa-chart-line"></i> Data Analysis</span>
+            <span class="skill-item"><i class="fas fa-robot"></i> AI/ML & NLP</span>
+            <span class="skill-item"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="skill-item"><i class="fab fa-html5"></i> HTML/CSS</span>
+            <span class="skill-item"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="skill-item"><i class="fab fa-git-alt"></i> GitHub</span>
+            <span class="skill-item"><i class="fab fa-figma"></i> Figma</span>
+            <span class="skill-item"><i class="fas fa-coins"></i> FinTech</span>
+            <span class="skill-item"><i class="fab fa-react"></i> React.js</span>
+            <span class="skill-item"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="skill-item"><i class="fas fa-database"></i> MongoDB</span>
+            <span class="skill-item"><i class="fas fa-server"></i> Express.js</span>
+            <span class="skill-item"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-item"><i class="fab fa-aws"></i> AWS</span>
+            <span class="skill-item"><i class="fas fa-chart-line"></i> Data Analysis</span>
+            <span class="skill-item"><i class="fas fa-robot"></i> AI/ML & NLP</span>
+            <span class="skill-item"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="skill-item"><i class="fab fa-html5"></i> HTML/CSS</span>
+            <span class="skill-item"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="skill-item"><i class="fab fa-git-alt"></i> GitHub</span>
+            <span class="skill-item"><i class="fab fa-figma"></i> Figma</span>
+            <span class="skill-item"><i class="fas fa-coins"></i> FinTech</span>
+        </div>
+    </div>
+
+    <section class="container" id="experience">
+        <h2 class="section-title">Work Experience</h2>
+        
+        <div class="grid-container">
+            <div class="card">
+                <h3>Jr. Fintech Advisor and Developer</h3>
+                <h4>Shubhchintak | 07/2024 - 03/2025 | Jamnagar, Gujarat</h4>
+                <ul>
+                    <li>Maintained the company's website and online presence, providing technical support for various IT-related tasks.</li>
+                    <li>Certified in NISM 5A (Mutual Fund Distributor) and Investor Certification.</li>
+                    <li>Expertise in Mutual Funds, Stocks, and F&O; assisted 35+ individuals in investing Rs 1 lakh+ per month in SIPs and Rs 50 lakh+ in lumpsum.</li>
+                    <li>Handled KYC and paperwork to ensure smooth onboarding.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Full Stack Developer</h3>
+                <h4>Kodzyn | 12/2023 - 05/2024 | Jamnagar</h4>
+                <ul>
+                    <li>Gained knowledge of SDLC models (Waterfall, Agile, etc.) and completed a Full Stack Development Course (Node.js, Express.js, MongoDB, React.js).</li>
+                    <li>Developed and deployed an e-commerce website generating Rs 2.5 lakh in monthly sales.</li>
+                    <li>Worked on a restaurant website, gaining real-world project experience.</li>
+                    <li>Learned version control (GitHub) and shared project insights via YouTube.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Frontend Developer</h3>
+                <h4>Raven Technolabs | 05/2023 - 06/2023 | Remote</h4>
+                <ul>
+                    <li>Collaborated with the design team to create and refine user interfaces using Figma.</li>
+                    <li>Gained practical experience working closely with developers to implement UI/UX designs using ReactJS.</li>
+                    <li>Created basic React components and user interactions.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Web Developer</h3>
+                <h4>Raven Technolabs | 05/2022 - 06/2022 | Remote</h4>
+                <ul>
+                    <li>Worked on the live website called "The Doctor Tile".</li>
+                    <li>Managed a small 4-member team.</li>
+                    <li>Developed a Raven Technolabs official website from scratch using HTML, CSS, Bootstrap, and JavaScript.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="projects" style="background-color: var(--card-bg); border-radius: 20px; padding: 60px;">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid-container">
+            
+            <div class="card" style="background-color: var(--bg-color);">
+                <i class="fas fa-file-pdf fa-2x" style="color: var(--accent); margin-bottom: 15px;"></i>
+                <h3>DocTalk: Chat With PDF</h3>
+                <h4>08/2023 - 10/2023</h4>
+                <p>Built DocTalk, a PDF analysis & Q&A app using Streamlit, PyPDF2, and NLP with OpenAI for seamless text extraction and querying. Enhanced data processing with text splitting & knowledge base creation.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    <a href="#"><i class="fab fa-youtube"></i> Demo</a>
+                </div>
+            </div>
+
+            <div class="card" style="background-color: var(--bg-color);">
+                <i class="fab fa-youtube fa-2x" style="color: var(--accent); margin-bottom: 15px;"></i>
+                <h3>Sentiment Analysis of YouTube</h3>
+                <h4>01/2023 - 04/2023</h4>
+                <p>Developed a Flask-based app using the YouTube Data API to analyze sentiment in top 100 video comments. Integrated NLTK for sentiment classification, generating average sentiment scores.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                </div>
+            </div>
+
+            <div class="card" style="background-color: var(--bg-color);">
+                <i class="fas fa-shopping-cart fa-2x" style="color: var(--accent); margin-bottom: 15px;"></i>
+                <h3>Grocery E-Commerce Website</h3>
+                <h4>08/2022 - 10/2022</h4>
+                <p>Deployed on Netlify with a 100% mobile-responsive design, built using HTML, CSS, Bootstrap, JavaScript, and React.js. Utilized reusable components improving UI scalability.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fas fa-external-link-alt"></i> Live Link</a>
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    <a href="#"><i class="fab fa-youtube"></i> Demo</a>
+                </div>
+            </div>
+
+            <div class="card" style="background-color: var(--bg-color);">
+                <i class="fab fa-chrome fa-2x" style="color: var(--accent); margin-bottom: 15px;"></i>
+                <h3>Chrome Extensions</h3>
+                <h4>07/2021 - 11/2021</h4>
+                <p><strong>To-Do List:</strong> Helps manage daily tasks; uploaded on YouTube with 1500+ views. <br><strong>Weather Detection:</strong> Uses GPS & location input for real-time weather updates.</p>
+                <div class="project-links">
+                    <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                    <a href="#"><i class="fab fa-youtube"></i> Demo</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container" id="certifications">
+        <h2 class="section-title">Certificates & Achievements</h2>
+        <div class="cert-container">
+            <div class="cert-badge"><i class="fas fa-scroll"></i> Published Research Paper</div>
+            <div class="cert-badge"><i class="fas fa-chart-pie"></i> NISM 5a (MF Distributor)</div>
+            <div class="cert-badge"><i class="fas fa-shield-alt"></i> SEBI Investor Certification</div>
+            <div class="cert-badge"><i class="fas fa-trophy"></i> SSIP Hackathon</div>
+            <div class="cert-badge"><i class="fab fa-aws"></i> AWS Academy Cloud Foundations</div>
+            <div class="cert-badge"><i class="fas fa-laptop-code"></i> NPTEL Intro to Programming in C</div>
+            <div class="cert-badge"><i class="fab fa-hackerrank"></i> HackerRank</div>
+            <div class="cert-badge"><i class="fas fa-code"></i> Codechef (100+)</div>
+            <div class="cert-badge"><i class="fas fa-laptop-code"></i> LeetCode</div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>Dhaval Visariya</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Jamnagar, Gujarat, India</p>
+                <p><i class="fas fa-envelope"></i> dhavalvisariya11@gmail.com</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#certifications">Certificates</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dhaval Visariya. Built with passion & code.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919687100489" class="whatsapp-float" target="_blank" title="Connect directly on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
